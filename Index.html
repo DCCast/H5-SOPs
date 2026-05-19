@@ -1,0 +1,218 @@
+
+<h2 class="sr-only">Diagrama de procesos de Operaciones con ramas a otros puestos — H5 Industrial. Incluye 38 pasos del flujo principal y 18 ramas abiertas para otros puestos.</h2>
+<style>
+.fc{font-family:var(--font-sans);padding:12px 8px;max-width:660px;margin:0 auto}
+.shleg{display:flex;flex-wrap:wrap;gap:7px 16px;padding:9px 13px;border:0.5px solid var(--color-border-tertiary);border-radius:8px;margin-bottom:8px;background:var(--color-background-secondary)}
+.rleg{padding:8px 13px;border:0.5px solid var(--color-border-tertiary);border-radius:8px;margin-bottom:14px}
+.li{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--color-text-secondary)}
+.rli{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--color-text-secondary);margin:3px 8px 3px 0}
+.rd{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.col{display:flex;flex-direction:column;align-items:center;width:100%}
+.rn{border:1.5px solid;border-radius:4px;padding:8px 13px;font-size:11px;text-align:center;width:390px;max-width:100%;line-height:1.4;box-sizing:border-box}
+.cn{border:1.5px solid;border-radius:50%;width:112px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;padding:10px;line-height:1.4}
+.on{border:2px solid;border-radius:999px;padding:7px 28px;font-size:13px;font-weight:500;text-align:center}
+.ib{border:0.5px solid;border-left-width:3px;border-radius:0 4px 4px 0;padding:5px 10px;width:390px;max-width:100%;box-sizing:border-box;background:var(--color-background-secondary);margin:2px 0}
+</style>
+<div class="fc">
+<div class="shleg">
+  <div class="li"><svg width="42" height="26" viewBox="0 0 42 26"><ellipse cx="21" cy="13" rx="19" ry="11" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5"/></svg>Inicio/Fin</div>
+  <div class="li"><svg width="38" height="24" viewBox="0 0 38 24"><rect x="2" y="3" width="34" height="18" rx="2" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5"/></svg>Proceso</div>
+  <div class="li"><svg width="42" height="30" viewBox="0 0 42 30"><polygon points="21,2 40,15 21,28 2,15" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5"/></svg>Decisión</div>
+  <div class="li"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5"/></svg>Inspección</div>
+  <div class="li"><svg width="36" height="22" viewBox="0 0 36 22"><rect x="2" y="2" width="32" height="18" rx="3" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Rama otro puesto</div>
+</div>
+<div class="rleg">
+  <div style="font-size:9.5px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px">Ramas abiertas — SOP pendiente de crear por puesto:</div>
+  <div>
+    <span class="rli"><span class="rd" style="background:#854F0B"></span>Cinthia · Asistente de Operaciones</span>
+    <span class="rli"><span class="rd" style="background:#0F6E56"></span>Dayana</span>
+    <span class="rli"><span class="rd" style="background:#534AB7"></span>Manuel · Bodega</span>
+    <span class="rli"><span class="rd" style="background:#5F5E5A"></span>Personal Bodega / Guarda</span>
+    <span class="rli"><span class="rd" style="background:#3B6D11"></span>Logística / CEDI</span>
+    <span class="rli"><span class="rd" style="background:#185FA5"></span>AMSA / Maquiladores</span>
+    <span class="rli"><span class="rd" style="background:#993C1D"></span>Proveedores Activos</span>
+    <span class="rli"><span class="rd" style="background:#2C2C2A"></span>Gerencia General</span>
+  </div>
+  <div style="font-size:9px;color:var(--color-text-tertiary);margin-top:5px">← envía/entrega a Operaciones &nbsp;·&nbsp; → Operaciones envía/delega &nbsp;·&nbsp; ↔ interacción bidireccional</div>
+</div>
+<div class="col" id="fl"></div>
+</div>
+<script>
+const C={b:{s:'#185FA5',f:'#dbeeff',t:'#0C447C'},p:{s:'#534AB7',f:'#EEEDFE',t:'#3C3489'},te:{s:'#0F6E56',f:'#d7f5eb',t:'#085041'},co:{s:'#993C1D',f:'#FAECE7',t:'#712B13'},am:{s:'#854F0B',f:'#FAEEDA',t:'#633806'},g:{s:'#5F5E5A',f:'#F1EFE8',t:'#444441'}};
+const R={
+  ci_in :{s:'#854F0B',lbl:'← Cinthia · Asistente de Operaciones'},
+  ci_out:{s:'#854F0B',lbl:'→ Cinthia · Asistente de Operaciones'},
+  ci_trg:{s:'#854F0B',lbl:'← Cinthia (cuando maquila entrega)'},
+  da_out:{s:'#0F6E56',lbl:'→ Dayana'},
+  da_bi :{s:'#0F6E56',lbl:'↔ Dayana'},
+  ma_in :{s:'#534AB7',lbl:'← Manuel · Bodega'},
+  gu_out:{s:'#5F5E5A',lbl:'→ Guarda / Seguridad'},
+  pb_out:{s:'#5F5E5A',lbl:'→ Personal de Bodega'},
+  ce_out:{s:'#3B6D11',lbl:'→ Logística / CEDI'},
+  am_out:{s:'#185FA5',lbl:'→ AMSA · Maquila Principal'},
+  am_urg:{s:'#185FA5',lbl:'→ AMSA · Urgencia faltantes WM'},
+  mq_out:{s:'#185FA5',lbl:'→ Maquiladores'},
+  pr_bi :{s:'#993C1D',lbl:'↔ Proveedores Activos'},
+  pa_out:{s:'#993C1D',lbl:'→ Participantes (proveedores + internos)'},
+  ge_out:{s:'#2C2C2A',lbl:'→ Gerencia General'},
+  ge_bi :{s:'#2C2C2A',lbl:'↔ Gerencia General'}
+};
+function ar(c){return`<svg width="20" height="26" viewBox="0 0 20 26" style="display:block;margin:0 auto"><line x1="10" y1="0" x2="10" y2="18" stroke="${c||'var(--color-border-secondary)'}" stroke-width="1.5"/><polygon points="5,16 15,16 10,24" fill="${c||'var(--color-border-secondary)'}"/></svg>`;}
+function ov(t,c){return`<div class="on" style="border-color:${c.s};background:${c.f};color:${c.t}">${t}</div>`;}
+function rc(t,c,s){return`<div class="rn" style="border-color:${c.s};background:${c.f};color:${c.t}">${t}${s?`<div style="font-size:9.5px;opacity:.7;margin-top:3px;line-height:1.3">${s}</div>`:''}</div>`;}
+function cn(t,c){return`<div class="cn" style="border-color:${c.s};background:${c.f};color:${c.t}">${t}</div>`;}
+function dm(ls,c){const my=29,st=13,sy=my-(ls.length-1)*st/2;const tx=ls.map((l,i)=>`<text x="160" y="${sy+i*st}" text-anchor="middle" dominant-baseline="central" font-size="10.5" fill="${c.t}" font-family="inherit">${l}</text>`).join('');return`<svg width="320" height="58" viewBox="0 0 320 58" style="display:block;overflow:visible"><polygon points="160,4 314,29 160,54 6,29" fill="${c.f}" stroke="${c.s}" stroke-width="1.5"/>${tx}</svg>`;}
+function sh(t,c){return`<div style="text-align:center;font-size:9.5px;font-weight:500;letter-spacing:.5px;padding:5px 20px;border-radius:999px;margin:12px auto 2px;background:${c.f};color:${c.s};border:0.5px solid ${c.s}">${t}</div>`;}
+function de(dl,yt,c,yc){return`${dm(dl,c)}<div style="display:flex;align-items:center;gap:8px;width:390px;max-width:100%;margin:5px auto 2px"><div style="min-width:30px;text-align:right;font-size:9.5px;font-weight:500;color:${yc.s}">SÍ →</div><div style="flex:1;border:1.5px dashed ${yc.s};border-radius:4px;padding:5px 9px;font-size:10px;color:${yc.t};background:${yc.f};text-align:center;line-height:1.35">${yt}</div><div style="min-width:44px;font-size:9px;color:var(--color-text-tertiary)">↩ retorna</div></div><div style="font-size:9.5px;color:var(--color-text-secondary);font-weight:500;text-align:center;margin-bottom:1px">NO ↓</div>`;}
+function ib(r,a,s){return`<div class="ib" style="border-color:${r.s};border-left-color:${r.s}"><div style="font-size:9.5px;font-weight:600;color:${r.s};margin-bottom:2px">${r.lbl}</div><div style="font-size:10px;line-height:1.35;color:var(--color-text-primary)">${a}</div><div style="font-size:9px;color:var(--color-text-tertiary);margin-top:2px;font-style:italic">📋 ${s}</div></div>`;}
+
+const N=[
+ov('INICIO',C.g),ar(),
+
+sh('▸ SEMANAL — LUNES · Elaboración del Programa de Producción',C.b),
+rc('1. Recibir las facturas físicas de las entregas de maquila de la semana',C.b,'Lunes · primeras 2 horas (ideal)'),
+ib(R.ci_in,'Entrega al puesto de Operaciones las facturas físicas correspondientes a las entregas de maquila de la semana','SOP Asistente de Ops · Entrega de facturas físicas — por definir'),
+ar(C.b.s),
+rc('2. Buscar cada producto en Excel (por columna de descripción) y restar la cantidad entregada del monto que era debido',C.b,'Excel'),
+ar(C.b.s),
+rc('3. Registrar manualmente el movimiento de producción en SAP',C.b,'SAP · Permite un control más detallado del proceso'),
+ar(C.b.s),
+rc('4. Devolver las facturas físicas al puesto de la Asistente de Operaciones',C.b),
+ib(R.ci_out,'Recibe de vuelta las facturas físicas para archivarlas correctamente','SOP Asistente de Ops · Archivo y gestión de facturas físicas — por definir'),
+ar(C.b.s),
+rc('5. Verificar que todos los pedidos de la semana anterior estén facturados correctamente',C.b,'SAP: Query manager → Logística → Pedidos pendientes de facturar · Ejecutar para cada empresa'),
+ar(C.b.s),
+rc('6. Generar 2 informes SAP: Informe de inventario + Pedidos pendientes de clientes por facturar',C.b,'Inventarios: Módulos → Inventarios → Auditoría de stock · Incluir PT, cuarentena, maquilados DIPITI/AMSA · Excluir bodega maquila'),
+ar(C.b.s),
+rc('7. Descargar informes, transformar a Excel y consolidar las 3 empresas (LN, H5, Iberoamerican)',C.b,'Eliminar intercompany · Tabla dinámica: ítem / descripción / unidades · Solo bodegas internas'),
+ar(C.b.s),
+cn('Inspeccionar:<br>Semanas de inventario<br>por producto<br>Colores:<br>Rojo / Naranja / Amarillo',C.b),
+ar(C.b.s),
+de(['¿Hay productos con','&lt; 3 semanas de inventario?'],'Marcar urgencia:<br>Rojo (&lt;1 sem) · Naranja (miércoles)<br>Amarillo (viernes) · Priorizar',C.b,C.co),
+ar(C.b.s),
+rc('8. Ingresar datos por producto: ml, productor, exportadores y mínimo de inventario',C.b,'Meta operativa: 6 semanas (mínimo teórico: 3) · Criterio: últimos 3 meses vs mismo período año anterior'),
+ar(C.b.s),
+rc('9. Registrar pedidos comprometidos: rebajar del inventario y calcular semana de fondo',C.b,'Comprometidos = pedidos no facturados · Semana de fondo = nivel de seguridad · Col. AN: verde ≥ 7 semanas'),
+ar(C.b.s),
+rc('10. Ejecutar planificación semanal (proceso completamente manual): definir producción semana a semana',C.b,'Cajas cerradas · Rango efectivo: semanas 6 a 11 · Si inventario sigue alto → correr pedido a semana siguiente'),
+ar(C.b.s),
+rc('11. Filtrar columnas AL (producción total) y AO (semanas de inventario) de mayor a menor',C.b,'Análisis de exceso de inventario · Insumo para reuniones con el Gerente General'),
+ar(C.b.s),
+rc('12. Analizar de abajo hacia arriba los productos con mayor cantidad de semanas de inventario',C.b,'Meta: todos los productos con 11 semanas o menos · Causas: sobreproducción, caída en ventas, estacionalidad'),
+ar(C.b.s),
+de(['¿Hay productos con','inventario elevado?','(más de 11 semanas)'],'Documentar análisis de causas<br>y reportar al Gerente General',C.b,C.g),
+ib(R.ge_out,'Recibe el análisis de causas de exceso de inventario · Toma decisiones sobre producción y comercialización','SOP Gerencia · Decisiones de inventario y producción — por definir'),
+ar(C.b.s),
+rc('13. Calcular pedido de marmitas por granel y gestionar con proveedores',C.b,'Ollas desde 18 kl hasta 5,000 kls con mínimos definidos · Pedido en granel para productos con distintas presentaciones · Dejar 1 semana de fondo'),
+ar(C.b.s),
+
+sh('▸ SEMANAL — LUNES · Orden de Producción para Maquila',C.b),
+rc('14. Identificar los productos que requieren producción en maquila (base: programa de producción)',C.b,'Priorizar col. K (semanas disponibles) · Organizar por granel — marmitas compartidas · Trabajar maquila por maquila'),
+ar(C.b.s),
+rc('15. Analizar distribución por granel: capacidad de marmitas, mínimos de producción (promedio 3 meses + YTD)',C.b,'No incluir pedidos comprometidos (entrega inmediata) · Marcar cantidad por maquila en documento'),
+ar(C.b.s),
+de(['¿Total a producir supera','capacidad máxima de AMSA?','(rango normal: 45-50 uds/semana)'],'Redistribuir pedidos entre<br>marmitas y ajustar<br>cantidades por granel',C.b,C.co),
+ar(C.b.s),
+rc('16. Enviar a cada maquila: cantidades a producir y fechas de entrega (mínimo 1 semana de anticipación)',C.b,'Correo / Excel · Trabajar maquila por maquila de forma individual'),
+ib(R.mq_out,'Recibe la información de lo que debe producir y entregar · Mínimo 1 semana de anticipación · Confirma disponibilidad','SOP Maquiladores · Recepción y confirmación de orden de producción — por definir'),
+ib(R.ci_trg,'Al recibir la entrega física de la maquila: rebaja la cantidad entregada de la OC correspondiente en SAP · No se puede incluir ninguna factura sin OC asociada en el sistema','SOP Asistente de Ops · Recepción de entrega de maquila y cierre de OC en SAP — por definir'),
+ar(C.b.s),
+
+sh('▸ SEMANAL — LUNES · Orden de Compra hacia Maquila (OC)',C.b),
+de(['¿Usar proceso rápido','vía Query SAP?'],'OC rápida: SAP → Consultas →<br>Producción → Lista para<br>programación (≈15 min)',C.b,C.te),
+ar(C.b.s),
+rc('17. OC en SAP: Módulos → Compras → Proveedores → Pedido · Insertar maquila y cantidades · Exportar PDF',C.b,'Proceso manual ≈1 hora · Solo semana siguiente más próxima · Cantidades del Excel del programa de producción'),
+ar(C.b.s),
+cn('Inspeccionar:<br>OC correcta:<br>proveedor, cantidades<br>y período de entrega<br>confirmados',C.b),
+ar(C.b.s),
+rc('18. Enviar por correo a cada maquila: OC en PDF + programa proyectado de las próximas 6 semanas',C.b,'OC = obligatoria para el proveedor · Programa 6 semanas = informativo / proyección'),
+ib(R.mq_out,'Recibe OC en PDF (compromiso obligatorio) + proyección de las próximas 6 semanas (informativa) por correo · Debe confirmar disponibilidad','SOP Maquiladores · Confirmación de OC y programa de producción — por definir'),
+ar(C.b.s),
+rc('19. Enviar programa de producción al equipo: AMSA + Dayana + Cinthia',C.b,'Entrega: lunes en la tarde o a más tardar martes en la mañana'),
+ib(R.am_out,'Recibe el programa semanal de producción · Referencia para planificación operativa de la maquila principal','SOP AMSA · Recepción y confirmación de programa semanal — por definir'),
+ib(R.da_out,'Recibe copia del programa de producción semanal · Referencia para el trabajo de seguimiento de explosión de materiales','SOP Dayana · Uso del programa de producción — por definir'),
+ib(R.ci_out,'Recibe copia del programa de producción semanal para seguimiento y coordinación operativa','SOP Asistente de Ops · Uso del programa de producción — por definir'),
+ar(),
+
+sh('▸ DIARIO — Seguimiento de Producción (pedidos)',C.p),
+rc('20. Al ingresar pedido de cliente: subirlo al sistema SAP',C.p,'SAP / Sistema · Coordinación diaria entre Operaciones y Asistente'),
+ib(R.ci_out,'Al recibir notificación de pedido ingresado: envía de inmediato la orden de revisión física a Manuel','SOP Asistente de Ops · Coordinación de revisión de inventario por pedido — por definir'),
+ar(C.p.s),
+cn('Inspeccionar:<br>Inventario físico<br>vs SAP coinciden<br>(Operaciones: sistema<br>Manuel: físico)',C.p),
+ib(R.ma_in,'Ejecuta la revisión física del inventario · Confirma que cantidades y ubicación coincidan con el sistema · Reporta discrepancias de inmediato a Operaciones','SOP Bodega · Revisión física de inventario por pedido entrante — por definir'),
+ar(C.p.s),
+de(['¿Hay discrepancia entre','inventario físico y sistema?'],'Resolver discrepancias<br>antes de continuar<br>con el despacho del pedido',C.p,C.co),
+ar(C.p.s),
+de(['¿Pedidos Walmart (WM)','con faltantes de producción?'],'Dar seguimiento inmediato a AMSA:<br>producir y enviar productos pendientes<br>Mantener presión continua',C.p,C.co),
+ib(R.am_urg,'Recibe seguimiento activo y urgente de Operaciones · Debe producir y enviar los productos pendientes con prioridad para cubrir el pedido de Walmart a tiempo','SOP AMSA · Gestión de urgencias y faltantes de pedidos WM — por definir'),
+ar(C.p.s),
+de(['¿Hay faltantes generales','en pedidos activos?'],'Coordinar: etiquetas, cintas,<br>camiones, logística CEDI,<br>horas extra y permisos bodega',C.p,C.co),
+ib(R.ce_out,'Recibe coordinación de Operaciones para preparación y despacho de pedidos con faltantes: etiquetas, cintas, camiones asignados, ubicación de productos y logística de envío al CEDI','SOP Logística / CEDI · Coordinación de despachos con faltantes — por definir'),
+ib(R.pb_out,'Recibe organización para horas extraordinarias: quién recibe las extras, quién entrega el pedido al cliente y quién permanece en bodega durante la operación','SOP Personal de Bodega · Protocolo de horas extraordinarias — por definir'),
+ib(R.gu_out,'Recibe coordinación de Operaciones para gestionar las salidas de bodega y los permisos requeridos durante horas extraordinarias','SOP Seguridad / Guarda · Protocolo de salidas y permisos en horas extra — por definir'),
+ar(C.p.s),
+rc('21. Dar seguimiento a la explosión de materiales de los pedidos en proceso',C.p,'Este proceso es ejecutado por Dayana · Operaciones brinda seguimiento y apoyo cuando es necesario · SAP / Excel'),
+ib(R.da_bi,'Ejecuta el seguimiento de la explosión de materiales de los pedidos en proceso · Reporta avances y solicita apoyo a Operaciones cuando es necesario','SOP Dayana · Seguimiento de explosión de materiales — por definir'),
+ar(C.p.s),
+rc('22. Dar seguimiento a productos importados: revisar promedios e inventarios actualizados',C.p,'Excel · Coordinación interna'),
+ar(),
+
+sh('▸ SEMANAL — VIERNES · Reporte de Ventas',C.te),
+rc('23. Extraer ventas de la semana desde SAP por empresa (LN, H5, Iberoamerican)',C.te,'SAP · Todos los viernes'),
+ar(C.te.s),
+rc('24. Consolidar ventas y comparar contra proyección semanal · Calcular avance acumulado del mes',C.te,'Excel · Proyección aprobada por Gerencia'),
+ar(C.te.s),
+rc('25. Elaborar reporte de ventas semanales con avance acumulado del mes incluido',C.te,'Excel'),
+ar(C.te.s),
+de(['¿Proyección mensual','ya fue alcanzada?'],'Consultar a Gerencia<br>si continuar facturando<br>el resto del mes',C.te,C.am),
+ar(C.te.s),
+rc('26. Reunión semanal con Gerencia: revisar pedidos pendientes y actualizar proyección si es necesario',C.te,'Excel / Reunión · Todos los viernes'),
+ib(R.ge_bi,'Revisa el reporte semanal de ventas · Actualiza la proyección mensual · Revisa pedidos pendientes · Decide si continuar facturando cuando la proyección ya fue alcanzada','SOP Gerencia · Revisión semanal de ventas y toma de decisiones — por definir'),
+ar(),
+
+sh('▸ QUINCENAL — Día 15 y Cierre de Mes · Reporte de Marginación',C.co),
+rc('27. Extraer ventas del período desde SAP por empresa (LN, H5, Iberoamerican)',C.co,'Día 15: ventas días 1-15 · Cierre de mes: ventas totales · Ingresar a la cuenta SAP de cada empresa'),
+ar(C.co.s),
+rc('28. Consolidar las 3 empresas en Excel y eliminar registros intercompany',C.co,'Filtrar por nombre de cliente → eliminar LN, H5, Iberoamerican · Tabla dinámica: artículo / descripción / cantidad / importe'),
+ar(C.co.s),
+rc('29. Extraer costo unitario desde SAP y calcular: ventas, costo total, contribución y % de marginación',C.co,'Costo total = costo unitario × unidades · Contribución = ventas − costo · % margen = contribución / ventas'),
+ar(C.co.s),
+cn('Inspeccionar:<br>Rangos de marginación:<br>2-19% = crítico<br>20-35% = aceptable<br>35% = ideal<br>&gt;35% = revisar',C.co),
+ar(C.co.s),
+de(['¿Marginación fuera','de rango aceptable?'],'Revisar y justificar<br>comparando con histórico<br>del mes anterior',C.co,C.am),
+ar(C.co.s),
+rc('30. Análisis por cliente, marca y vendedor · Actualizar documento "Margen por mes x artículo"',C.co,'Pestañas: X artículo / X cliente / X marca / X vendedor / Ventas-Gastos · Análisis línea por línea'),
+ar(C.co.s),
+rc('31. Presentar reporte completo de marginación a Gerencia General',C.co,'Excel / Correo'),
+ib(R.ge_out,'Recibe y revisa el reporte completo de marginación quincenalmente · Analiza por artículo, cliente, marca y vendedor · Toma decisiones de rentabilidad','SOP Gerencia · Análisis y revisión de marginación — por definir'),
+ar(),
+
+sh('▸ MENSUAL · Reunión con Proveedores + Cierre de Mes de Ventas',C.am),
+rc('32. Preparar: consumo mensual por proveedor + proyección de compras para los próximos 3 meses',C.am,'SAP / Excel · Incluir volúmenes comprados y comparativa vs mes anterior'),
+ar(C.am.s),
+rc('33. Reunión mensual con todos los proveedores activos: revisar consumos y compartir proyección',C.am,'Reunión presencial o virtual · Coordinar esquema de abastecimiento conveniente para ambas partes'),
+ib(R.pr_bi,'Asisten a reunión mensual con Operaciones · Revisan consumos del mes · Reciben proyección de compras próximos 3 meses · Coordinan esquema de abastecimiento y condiciones de entrega','SOP Proveedores · Protocolo de reunión mensual — por definir'),
+ar(C.am.s),
+cn('Inspeccionar:<br>Acuerdos de entrega<br>y compromisos<br>quedan claros<br>para ambas partes',C.am),
+ar(C.am.s),
+rc('34. Crear minuta formal: resumen, compromisos de ambas partes, decisiones y acciones acordadas',C.am,'Notion / Docs'),
+ar(C.am.s),
+rc('35. Almacenar minuta y enviarla a todos los participantes para confirmar alineación',C.am,'Docs / Correo'),
+ib(R.pa_out,'Reciben la minuta formal con resumen de la reunión, compromisos de ambas partes, decisiones tomadas y acciones acordadas · Confirman recepción y alineación','SOP Reuniones · Distribución y seguimiento de minutas — por definir'),
+ar(C.am.s),
+rc('36. Verificar que todos los pedidos del mes estén facturados antes del cierre (independiente de fecha de entrega)',C.am,'SAP'),
+ar(C.am.s),
+de(['¿Ventas reales muy por','debajo de la proyección?'],'Facturar el máximo<br>posible antes<br>del cierre del mes',C.am,C.co),
+ar(C.am.s),
+rc('37. Elaborar resumen de ventas totales del mes por empresa + pedidos pendientes con justificación',C.am,'Excel · Detalle y justificación de cada pedido pendiente'),
+ar(C.am.s),
+rc('38. Comparar resultados reales vs proyección aprobada · Presentar reporte de cierre a Gerencia General',C.am,'Excel / Reunión'),
+ib(R.ge_out,'Recibe y revisa el reporte de cierre de mes: ventas reales vs proyección + resumen de pedidos pendientes con justificación · Toma decisiones para el mes siguiente','SOP Gerencia · Revisión de cierre mensual — por definir'),
+ar(),
+
+ov('FIN — Ciclo mensual completado',C.g)
+];
+
+const fl=document.getElementById('fl');
+N.forEach(h=>{const d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;align-items:center;width:100%;margin:1px 0';d.innerHTML=h;fl.appendChild(d);});
+</script>
